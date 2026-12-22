@@ -1,4 +1,4 @@
-from sqlalchemy import select, func
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from .models import Testmodule
@@ -12,8 +12,14 @@ class TestmoduleRepo:
         return self.db.get(Testmodule, item_id)
 
     def list_items(self, offset: int, limit: int):
-        items = self.db.execute(select(Testmodule).offset(offset).limit(limit)).scalars().all()
-        total = self.db.execute(select(func.count()).select_from(Testmodule)).scalar_one()
+        items = (
+            self.db.execute(select(Testmodule).offset(offset).limit(limit))
+            .scalars()
+            .all()
+        )
+        total = self.db.execute(
+            select(func.count()).select_from(Testmodule)
+        ).scalar_one()
         return items, total
 
     def create(self, **kwargs) -> Testmodule:

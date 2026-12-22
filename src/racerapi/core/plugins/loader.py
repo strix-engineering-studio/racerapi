@@ -4,7 +4,7 @@ import importlib
 import logging
 import sys
 from pathlib import Path
-from typing import Any, List
+from typing import Any
 
 from racerapi.core.config.settings import get_settings
 
@@ -27,7 +27,7 @@ def _import_plugin_module(path: str):
             return None
 
 
-def discover_plugins(settings=None) -> List[Any]:
+def discover_plugins(settings=None) -> list[Any]:
     """Import plugin modules declared in settings and return plugin instances.
 
     Plugins may be either installed packages or local project plugins located
@@ -35,13 +35,13 @@ def discover_plugins(settings=None) -> List[Any]:
     """
     settings = settings or get_settings()
     plugin_names = getattr(settings, "plugins", []) or []
-    plugins: List[Any] = []
+    plugins: list[Any] = []
 
     # First, try configured plugin paths (installed packages)
     for name in plugin_names:
         mod = _import_plugin_module(name)
         if mod is None:
-            logger.exception("failed to import configured plugin %s", name)
+            logger.error("failed to import configured plugin %s", name)
             continue
         inst = getattr(mod, "plugin", None)
         if inst is None:
@@ -53,7 +53,9 @@ def discover_plugins(settings=None) -> List[Any]:
                     logger.exception("failed to instantiate Plugin in %s", name)
                     continue
         if inst is None:
-            logger.warning("configured plugin %s does not expose 'plugin' or 'Plugin'", name)
+            logger.warning(
+                "configured plugin %s does not expose 'plugin' or 'Plugin'", name
+            )
             continue
         plugins.append(inst)
 
@@ -81,17 +83,21 @@ def discover_plugins(settings=None) -> List[Any]:
                     try:
                         inst = cls()
                     except Exception:
-                        logger.exception("failed to instantiate local Plugin %s", child.name)
+                        logger.exception(
+                            "failed to instantiate local Plugin %s", child.name
+                        )
                         continue
             if inst is None:
-                logger.warning("local plugin %s does not expose 'plugin' or 'Plugin'", child.name)
+                logger.warning(
+                    "local plugin %s does not expose 'plugin' or 'Plugin'", child.name
+                )
                 continue
             plugins.append(inst)
 
     return plugins
 
 
-def load_plugins(settings=None, container=None) -> List[Any]:
+def load_plugins(settings=None, container=None) -> list[Any]:
     settings = settings or get_settings()
     instances = discover_plugins(settings)
     for inst in instances:
@@ -102,7 +108,7 @@ def load_plugins(settings=None, container=None) -> List[Any]:
     return instances
 
 
-def register_app_plugins(app, plugins: List[Any]) -> None:
+def register_app_plugins(app, plugins: list[Any]) -> None:
     for inst in plugins:
         try:
             inst.register_app(app)
@@ -110,7 +116,7 @@ def register_app_plugins(app, plugins: List[Any]) -> None:
             logger.exception("plugin register_app() failed: %s", inst)
 
 
-def register_cli_plugins(cli, plugins: List[Any]) -> None:
+def register_cli_plugins(cli, plugins: list[Any]) -> None:
     for inst in plugins:
         try:
             inst.register_cli(cli)

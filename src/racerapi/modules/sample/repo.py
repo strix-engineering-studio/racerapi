@@ -21,7 +21,9 @@ class SampleRepository:
     def create_item(self, payload: dict[str, Any]) -> dict[str, Any]:
         return self._driver.create(self._collection, payload)
 
-    def update_item(self, item_id: int, payload: dict[str, Any]) -> dict[str, Any] | None:
+    def update_item(
+        self, item_id: int, payload: dict[str, Any]
+    ) -> dict[str, Any] | None:
         return self._driver.update(self._collection, item_id, payload)
 
     def delete_item(self, item_id: int) -> bool:

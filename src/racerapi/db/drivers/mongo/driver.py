@@ -10,7 +10,9 @@ from racerapi.db.base_driver import BaseDriver
 class MongoDriver(BaseDriver):
     def __init__(self, context: CLIContext) -> None:
         super().__init__(context)
-        self.uri = os.environ.get("RACERAPI_DATABASE_URL", "mongodb://localhost:27017/racerapi")
+        self.uri = os.environ.get(
+            "RACERAPI_DATABASE_URL", "mongodb://localhost:27017/racerapi"
+        )
 
     def _get_client(self):
         try:
@@ -18,7 +20,9 @@ class MongoDriver(BaseDriver):
 
             return MongoClient(self.uri, serverSelectionTimeoutMS=2000)
         except ImportError as exc:
-            raise typer.Exit("pymongo is required for mongo driver support. Install it and retry.") from exc
+            raise typer.Exit(
+                "pymongo is required for mongo driver support. Install it and retry."
+            ) from exc
 
     def _database_name(self) -> str:
         parsed = self.uri.rsplit("/", 1)
@@ -34,7 +38,9 @@ class MongoDriver(BaseDriver):
         typer.echo("MongoDB connection is healthy")
 
     def migrate(self) -> None:
-        typer.echo("MongoDB does not use SQL-style migrations. Use seed or reset instead.")
+        typer.echo(
+            "MongoDB does not use SQL-style migrations. Use seed or reset instead."
+        )
 
     def upgrade(self) -> None:
         typer.echo("MongoDB does not support upgrade operations in this CLI.")

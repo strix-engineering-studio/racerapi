@@ -4,7 +4,7 @@ import inspect
 import sys
 import typing
 from dataclasses import dataclass
-from typing import Any, Callable, Dict
+from typing import Any
 
 
 class ContainerError(RuntimeError):
@@ -34,13 +34,15 @@ class Container:
     """
 
     def __init__(self) -> None:
-        self._providers: Dict[Any, _ProviderEntry] = {}
+        self._providers: dict[Any, _ProviderEntry] = {}
         self._resolving: set = set()
 
     def register(self, token: Any, provider: Any, scope: str = "singleton") -> None:
         if scope not in {"singleton", "transient"}:
             raise ContainerError("scope must be 'singleton' or 'transient'")
-        self._providers[token] = _ProviderEntry(provider=provider, scope=scope, instance=None)
+        self._providers[token] = _ProviderEntry(
+            provider=provider, scope=scope, instance=None
+        )
 
     def override(self, token: Any, provider: Any, scope: str = "singleton") -> None:
         """Override an existing registration (useful for tests)."""
@@ -93,16 +95,21 @@ class Container:
         try:
             ctor = cls.__init__
             try:
-                hints = typing.get_type_hints(ctor, globalns=sys.modules[cls.__module__].__dict__)
+                hints = typing.get_type_hints(
+                    ctor, globalns=sys.modules[cls.__module__].__dict__
+                )
             except Exception:
                 hints = {}
 
             sig = inspect.signature(ctor)
-            kwargs: Dict[str, Any] = {}
+            kwargs: dict[str, Any] = {}
             for name, param in sig.parameters.items():
                 if name == "self":
                     continue
-                if param.kind not in (inspect.Parameter.POSITIONAL_OR_KEYWORD, inspect.Parameter.KEYWORD_ONLY):
+                if param.kind not in (
+                    inspect.Parameter.POSITIONAL_OR_KEYWORD,
+                    inspect.Parameter.KEYWORD_ONLY,
+                ):
                     continue
                 ann = hints.get(name, param.annotation)
                 dep_token = ann if ann is not inspect._empty else name

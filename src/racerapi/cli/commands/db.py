@@ -6,7 +6,6 @@ from racerapi.cli.context import CLIContext
 from racerapi.cli.utils import confirm_action
 from racerapi.db import get_driver
 
-
 db_app = typer.Typer()
 
 

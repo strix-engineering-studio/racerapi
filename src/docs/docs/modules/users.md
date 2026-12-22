@@ -37,6 +37,7 @@ def get_by_email(self, email: str) -> User | None:
 def get_user_repo(db: Session = Depends(get_db)) -> UserRepo:
     return UserRepo(db)
 
+
 def get_user_service(repo: UserRepo = Depends(get_user_repo)) -> UserService:
     return UserService(repo)
 ```

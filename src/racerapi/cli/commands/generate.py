@@ -3,13 +3,11 @@ from __future__ import annotations
 import importlib
 import textwrap
 from pathlib import Path
-from typing import Optional
 
 import typer
 
 from racerapi.cli.context import CLIContext
 from racerapi.cli.utils import write_file
-
 
 generate_app = typer.Typer()
 TEMPLATE_VERSION = "1"
@@ -106,7 +104,9 @@ def generate_module(name: str, ctx: typer.Context) -> None:
         except typer.Exit:
             raise
         except Exception as exc:
-            raise typer.Exit(f"Failed to validate generated module import: {exc}") from exc
+            raise typer.Exit(
+                f"Failed to validate generated module import: {exc}"
+            ) from exc
 
 
 @generate_app.command("service")
@@ -138,7 +138,6 @@ def generate_service(name: str, ctx: typer.Context) -> None:
 @generate_app.command("resource")
 def generate_resource(name: str, ctx: typer.Context) -> None:
     """Generate a full resource module with CRUD scaffolding."""
-    context: CLIContext = ctx.obj
     target, _ = _target_dir(name)
     if not target.exists():
         generate_module(name, ctx)

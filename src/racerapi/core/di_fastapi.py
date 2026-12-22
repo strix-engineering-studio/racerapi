@@ -1,7 +1,8 @@
 from __future__ import annotations
 
-from fastapi import Depends, Request
 from typing import Any
+
+from fastapi import Depends, Request
 
 
 def provide(token: Any):

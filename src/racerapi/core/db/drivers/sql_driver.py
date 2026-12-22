@@ -37,12 +37,16 @@ class SQLDriver(BaseDriver):
     def _session(self) -> Session:
         return self._session_factory()
 
-    def find_all(self, collection: str, filters: dict[str, Any] | None = None) -> list[dict[str, Any]]:
+    def find_all(
+        self, collection: str, filters: dict[str, Any] | None = None
+    ) -> list[dict[str, Any]]:
         filters = filters or {}
         with self._session() as session:
-            records = session.execute(
-                select(_Record).where(_Record.collection == collection)
-            ).scalars().all()
+            records = (
+                session.execute(select(_Record).where(_Record.collection == collection))
+                .scalars()
+                .all()
+            )
             results: list[dict[str, Any]] = []
             for record in records:
                 if self._matches_filters(record.payload, filters):
@@ -64,7 +68,9 @@ class SQLDriver(BaseDriver):
             session.refresh(record)
             return {"id": record.id, **record.payload}
 
-    def update(self, collection: str, item_id: int, payload: dict[str, Any]) -> dict[str, Any] | None:
+    def update(
+        self, collection: str, item_id: int, payload: dict[str, Any]
+    ) -> dict[str, Any] | None:
         with self._session() as session:
             record = session.get(_Record, item_id)
             if record is None or record.collection != collection:
@@ -87,7 +93,9 @@ class SQLDriver(BaseDriver):
             return True
 
     @staticmethod
-    def _matches_filters(payload: Mapping[str, Any], filters: Mapping[str, Any]) -> bool:
+    def _matches_filters(
+        payload: Mapping[str, Any], filters: Mapping[str, Any]
+    ) -> bool:
         for key, value in filters.items():
             if payload.get(key) != value:
                 return False

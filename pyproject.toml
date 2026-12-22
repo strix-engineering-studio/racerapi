@@ -1,23 +1,35 @@
-[tool.poetry]
+[project]
 name = "racerapi"
 version = "1.0.0"
 description = "A modular, NestJS-inspired Python application framework powered by FastAPI."
-authors = ["Prathamesh More <iamprathamshmore07@gmail.com>"]
 readme = "README.md"
+requires-python = ">=3.11,<4.0"
 license = "MIT"
+license-files = ["LICENSE.md"]
+authors = [
+  { name = "Prathamesh More", email = "iamprathameshmore07@gmail.com" }
+]
+dependencies = [
+  "fastapi>=0.115,<1.0",
+  "uvicorn[standard]>=0.32,<1.0",
+  "sqlalchemy>=2.0,<3.0",
+  "pydantic>=2.8,<3.0",
+  "pydantic-settings>=2.4,<3.0",
+  "typer>=0.12,<1.0",
+  "alembic>=1.13,<2.0",
+  "email-validator>=2.2,<3.0"
+]
+
+[project.urls]
+Homepage = "https://github.com/strix-engineering-studio/racerapi"
+Documentation = "https://strix-engineering-studio.github.io/racerapi/"
+
+[project.scripts]
+racerapi = "racerapi.console:main"
+
+[tool.poetry]
 packages = [{ include = "racerapi", from = "src" }]
 include = ["src/racerapi/templates/**/*"]
-
-[tool.poetry.dependencies]
-python = ">=3.11,<4.0"
-fastapi = ">=0.115,<1.0"
-uvicorn = { version = ">=0.32,<1.0", extras = ["standard"] }
-sqlalchemy = ">=2.0,<3.0"
-pydantic = ">=2.8,<3.0"
-pydantic-settings = ">=2.4,<3.0"
-typer = ">=0.12,<1.0"
-alembic = ">=1.13,<2.0"
-email-validator = ">=2.2,<3.0"
 
 [tool.poetry.group.dev.dependencies]
 pytest = ">=8.3,<9.0"
@@ -27,17 +39,6 @@ httpx2 = ">=1.0"
 ruff = ">=0.8,<1.0"
 mypy = ">=1.13,<2.0"
 build = ">=1.2,<2.0"
-mkdocs = ">=1.6,<2.0"
-mkdocs-material = ">=9.5,<10.0"
-mkdocs-mermaid2-plugin = ">=1.2,<2.0"
-mkdocstrings = { version = ">=0.27,<1.0", extras = ["python"] }
-
-[tool.poetry.scripts]
-racerapi = "racerapi.console:main"
-
-[tool.poetry.urls]
-Homepage = "https://github.com/strix-engineering-studio/racerapi"
-Documentation = "https://strix-engineering-studio.github.io/racerapi/"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

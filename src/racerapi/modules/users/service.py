@@ -1,4 +1,5 @@
-from racerapi.core.exceptions import NotFoundError, ConflictError, ValidationError
+from racerapi.core.exceptions import ConflictError, NotFoundError, ValidationError
+
 from .repo import UserRepo
 from .schemas import UserCreate, UserUpdate
 
@@ -21,9 +22,9 @@ class UserService:
 
     def create(self, payload: UserCreate):
         existing = None
-        if hasattr(self.repo, 'get_by_unique'):
+        if hasattr(self.repo, "get_by_unique"):
             existing = self.repo.get_by_unique(payload.email)
-        elif hasattr(self.repo, 'get_by_email'):
+        elif hasattr(self.repo, "get_by_email"):
             existing = self.repo.get_by_email(payload.email)
         if existing:
             raise ConflictError("duplicate")
@@ -36,7 +37,7 @@ class UserService:
         return self.repo.update(obj)
 
     def delete(self, item_id: int):
-        obj = self.get_by_id(item_id)
+        self.get_by_id(item_id)
         self.repo.delete(item_id)
         return True
 

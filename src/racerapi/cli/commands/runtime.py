@@ -1,9 +1,8 @@
-import sys
 import typer
 from fastapi.routing import APIRoute
 
-from racerapi.cli.utils import get_version
 from racerapi.cli.context import CLIContext
+from racerapi.cli.utils import get_version
 
 
 def routes(ctx: typer.Context = typer.Context) -> None:
@@ -34,8 +33,6 @@ def doctor(ctx: typer.Context = typer.Context) -> None:
         return
 
     errors: list[str] = []
-    if sys.version_info < (3, 10):
-        errors.append("Python 3.10+ is required.")
 
     dependencies = ["fastapi", "uvicorn", "sqlalchemy", "pydantic", "typer", "alembic"]
     for dep in dependencies:

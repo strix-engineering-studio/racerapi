@@ -1,9 +1,7 @@
-from pathlib import Path
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from racerapi.db.base_driver import BaseDriver
-    from racerapi.cli.context import CLIContext, Driver
 
 
 def _resolve_driver_name(driver) -> object:

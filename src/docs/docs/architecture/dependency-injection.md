@@ -9,6 +9,7 @@ Use FastAPI `Depends` only. No custom container, no global registries, no servic
 ```python
 # src/racerapi/modules/users/deps.py
 
+
 def get_user_repo(db: Session = Depends(get_db)) -> UserRepo:
     return UserRepo(db)
 

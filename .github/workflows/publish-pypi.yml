@@ -17,7 +17,7 @@ jobs:
           python-version: "3.12"
       - uses: snok/install-poetry@v1
         with:
-          version: "1.8.5"
+          version: "2.2.1"
       - run: poetry install --with dev
       - run: poetry build
       - run: python -m pip install twine

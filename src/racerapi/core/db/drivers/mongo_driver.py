@@ -29,11 +29,16 @@ class MongoDriver(BaseDriver):
 
         return self._database[name]
 
-    def find_all(self, collection: str, filters: dict[str, Any] | None = None) -> list[dict[str, Any]]:
+    def find_all(
+        self, collection: str, filters: dict[str, Any] | None = None
+    ) -> list[dict[str, Any]]:
         mongo_collection = self._get_collection(collection)
         filters = filters or {}
         rows = mongo_collection.find(filters)
-        return [{"id": str(row["_id"]), **{k: v for k, v in row.items() if k != "_id"}} for row in rows]
+        return [
+            {"id": str(row["_id"]), **{k: v for k, v in row.items() if k != "_id"}}
+            for row in rows
+        ]
 
     def find_by_id(self, collection: str, item_id: int) -> dict[str, Any] | None:
         from bson import ObjectId
@@ -49,7 +54,9 @@ class MongoDriver(BaseDriver):
         result = mongo_collection.insert_one(dict(payload))
         return {"id": str(result.inserted_id), **payload}
 
-    def update(self, collection: str, item_id: int, payload: dict[str, Any]) -> dict[str, Any] | None:
+    def update(
+        self, collection: str, item_id: int, payload: dict[str, Any]
+    ) -> dict[str, Any] | None:
         from bson import ObjectId
 
         mongo_collection = self._get_collection(collection)
@@ -60,7 +67,10 @@ class MongoDriver(BaseDriver):
         )
         if result is None:
             return None
-        return {"id": str(result["_id"]), **{k: v for k, v in result.items() if k != "_id"}}
+        return {
+            "id": str(result["_id"]),
+            **{k: v for k, v in result.items() if k != "_id"},
+        }
 
     def delete(self, collection: str, item_id: int) -> bool:
         from bson import ObjectId

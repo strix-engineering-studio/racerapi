@@ -16,7 +16,7 @@ RacerAPI provides a structured application framework for building modular Python
 ## Requirements
 
 - Python 3.11+
-- Poetry 1.8+
+- Poetry 2.0+
 - Optional: a supported SQL database or MongoDB integration
 
 ## Create an application
@@ -25,7 +25,6 @@ RacerAPI provides a structured application framework for building modular Python
 poetry new my-api
 cd my-api
 poetry add racerapi
-poetry add fastapi uvicorn
 ```
 
 Or generate a project using the framework CLI:
@@ -96,7 +95,9 @@ RacerAPI 1.0.0 establishes the supported public baseline: `racerapi.create_app`,
 
 ## Documentation
 
-See the [RacerAPI documentation](https://strix-engineering-studio.github.io/racerapi/).
+See the [RacerAPI documentation](https://strix-engineering-studio.github.io/racerapi/). The documentation source and Astro/Starlight site live in docs-site/ and deploy through GitHub Actions.
+
+A runnable Task API example is available in examples/task-api/README.md. It demonstrates the route → service → repository boundary and the shared error contract.
 
 ## License
 

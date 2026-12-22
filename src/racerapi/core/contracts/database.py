@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 from contextlib import AbstractContextManager
-from typing import Any, Generator
+from typing import Any
 
 
 class DatabaseProvider(ABC):

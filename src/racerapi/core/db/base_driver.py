@@ -6,7 +6,9 @@ from typing import Any
 
 class BaseDriver(ABC):
     @abstractmethod
-    def find_all(self, collection: str, filters: dict[str, Any] | None = None) -> list[dict[str, Any]]:
+    def find_all(
+        self, collection: str, filters: dict[str, Any] | None = None
+    ) -> list[dict[str, Any]]:
         raise NotImplementedError
 
     @abstractmethod
@@ -18,7 +20,9 @@ class BaseDriver(ABC):
         raise NotImplementedError
 
     @abstractmethod
-    def update(self, collection: str, item_id: int, payload: dict[str, Any]) -> dict[str, Any] | None:
+    def update(
+        self, collection: str, item_id: int, payload: dict[str, Any]
+    ) -> dict[str, Any] | None:
         raise NotImplementedError
 
     @abstractmethod

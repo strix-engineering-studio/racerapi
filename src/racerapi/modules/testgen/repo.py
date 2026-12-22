@@ -12,7 +12,9 @@ class TestgenRepo:
         return self.db.get(Testgen, item_id)
 
     def list_items(self, offset: int, limit: int):
-        items = self.db.execute(select(Testgen).offset(offset).limit(limit)).scalars().all()
+        items = (
+            self.db.execute(select(Testgen).offset(offset).limit(limit)).scalars().all()
+        )
         total = self.db.execute(select(func.count()).select_from(Testgen)).scalar_one()
         return items, total
 

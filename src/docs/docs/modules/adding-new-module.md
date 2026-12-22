@@ -14,6 +14,7 @@
 ```python
 # modules/orders/deps.py
 
+
 def get_order_repo(db: Session = Depends(get_db)) -> OrderRepo:
     return OrderRepo(db)
 
@@ -26,6 +27,7 @@ def get_order_service(repo: OrderRepo = Depends(get_order_repo)) -> OrderService
 # modules/orders/api.py
 router = APIRouter(prefix="/orders", tags=["orders"])
 
+
 @router.get("/{order_id}", response_model=OrderRead)
 def get_order(order_id: int, service: OrderService = Depends(get_order_service)):
     return OrderRead.model_validate(service.get_order(order_id))
@@ -34,6 +36,7 @@ def get_order(order_id: int, service: OrderService = Depends(get_order_service))
 ```python
 # app/__init__.py
 from racerapi.modules.orders.api import router as orders_router
+
 app.include_router(orders_router)
 ```
 

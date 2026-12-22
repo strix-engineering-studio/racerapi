@@ -2,21 +2,37 @@ name: Documentation
 on:
   push:
     branches: [main]
+    paths: ["docs-site/**", "docs/**", ".github/workflows/docs.yml"]
+  pull_request:
+    paths: ["docs-site/**", "docs/**", ".github/workflows/docs.yml"]
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: documentation-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
-  docs:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: pnpm/action-setup@v4
         with:
-          python-version: "3.12"
-      - uses: snok/install-poetry@v1
+          version: "12.26.0"
+      - uses: actions/setup-node@v4
         with:
-          version: "1.8.5"
-      - run: poetry install --with dev
-      - run: poetry run mkdocs build --strict
-      - if: github.ref == 'refs/heads/main'
-        run: poetry run mkdocs gh-deploy --force
+          node-version: "22"
+          cache: pnpm
+          cache-dependency-path: docs-site/pnpm-lock.yaml
+      - name: Install documentation dependencies
+        working-directory: docs-site
+        run: pnpm install --frozen-lockfile
+      - name: Check and build documentation
+        working-directory: docs-site
+        run: pnpm build
+      - name: Deploy to GitHub Pages
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: docs-site/dist

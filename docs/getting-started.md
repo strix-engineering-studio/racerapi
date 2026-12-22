@@ -3,7 +3,7 @@
 ## Requirements
 
 - Python 3.11 or newer
-- Poetry 1.8 or newer
+- Poetry 2.0 or newer
 
 ## Install
 
@@ -13,7 +13,6 @@ Create a project and add RacerAPI:
 poetry new inventory-api
 cd inventory-api
 poetry add racerapi
-poetry add uvicorn
 ```
 
 ## Bootstrap an application
@@ -55,7 +54,7 @@ A generated module contains API routes, a service, repository, database models, 
 
 RacerAPI reads configuration from environment variables and an optional `.env` file.
 
-```env
+```ini
 APP_ENV=dev
 SQL_DATABASE_URL=sqlite+pysqlite:///./app.db
 MONGO_DATABASE_URL=mongodb://localhost:27017/app

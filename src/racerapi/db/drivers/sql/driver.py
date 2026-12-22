@@ -1,10 +1,10 @@
 import logging
 from pathlib import Path
-from typing import Any
 
 import typer
 from alembic import command as alembic_command
 from alembic.config import Config
+from sqlalchemy import text
 
 from racerapi.cli.context import CLIContext
 from racerapi.db.base_driver import BaseDriver
@@ -119,7 +119,9 @@ class SQLDriver(BaseDriver):
             return
 
         self._alembic_dir.mkdir(parents=True, exist_ok=True)
-        self._config_path.write_text(_default_alembic_ini(self.database_url), encoding="utf-8")
+        self._config_path.write_text(
+            _default_alembic_ini(self.database_url), encoding="utf-8"
+        )
         (self._alembic_dir / "env.py").write_text(_alembic_env_py(), encoding="utf-8")
         (self._alembic_dir / "script.py.mako").write_text("""""", encoding="utf-8")
 
@@ -176,6 +178,6 @@ class SQLDriver(BaseDriver):
         try:
             engine = get_engine()
             with engine.connect() as connection:
-                connection.execute("SELECT 1")
+                connection.execute(text("SELECT 1"))
         except Exception as exc:
-            raise typer.Exit(f"SQL connection failed: {exc}")
+            raise typer.Exit(f"SQL connection failed: {exc}") from exc

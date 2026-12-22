@@ -2,8 +2,6 @@ import typer
 from typer import Typer
 
 from racerapi.cli.commands import project, runtime
-from racerapi.cli.commands.db import db_app
-from racerapi.cli.commands.generate import generate_app
 
 
 def register_commands(app: Typer, generate_app: Typer, db_app: Typer) -> None:
@@ -20,10 +18,8 @@ def register_commands(app: Typer, generate_app: Typer, db_app: Typer) -> None:
     # Convenience alias: `racerapi gen <module>` -> `racerapi generate module <module>`
     from racerapi.cli.commands.generate import generate_module
 
-
     def _gen(name: str, ctx: typer.Context) -> None:
         """Alias command to quickly generate a module by name."""
         return generate_module(name, ctx)
-
 
     app.command("gen")(_gen)

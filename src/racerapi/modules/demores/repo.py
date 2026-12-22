@@ -1,4 +1,4 @@
-from sqlalchemy import select, func
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from .models import Demores
@@ -12,7 +12,9 @@ class DemoresRepo:
         return self.db.get(Demores, item_id)
 
     def list_items(self, offset: int, limit: int):
-        items = self.db.execute(select(Demores).offset(offset).limit(limit)).scalars().all()
+        items = (
+            self.db.execute(select(Demores).offset(offset).limit(limit)).scalars().all()
+        )
         total = self.db.execute(select(func.count()).select_from(Demores)).scalar_one()
         return items, total
 

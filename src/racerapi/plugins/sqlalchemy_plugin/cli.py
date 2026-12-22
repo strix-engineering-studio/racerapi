@@ -2,9 +2,11 @@ from __future__ import annotations
 
 import logging
 
+from sqlalchemy import text
 from typer import Typer
 
 from racerapi.core.config.settings import get_settings
+
 from .provider import SQLAlchemyProvider
 
 logger = logging.getLogger(__name__)
@@ -21,10 +23,10 @@ def register_cli(cli: Typer) -> None:
             prov = SQLAlchemyProvider(settings.sql_database_url)
             prov.startup()
             with prov.get_session() as session:
-                session.execute("SELECT 1")
+                session.execute(text("SELECT 1"))
             print("OK")
         except Exception as exc:
-            raise SystemExit(f"DB ping failed: {exc}")
+            raise SystemExit(f"DB ping failed: {exc}") from exc
 
     try:
         cli.add_typer(db_app, name="db")

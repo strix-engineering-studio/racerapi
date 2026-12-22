@@ -120,8 +120,6 @@ Desktop.ini
 Pipfile.lock
 
 # poetry
-poetry.lock
-
 # ==================================================
 # Node (if used for tooling later)
 # ==================================================

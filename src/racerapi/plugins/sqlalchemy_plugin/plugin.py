@@ -2,9 +2,9 @@ from __future__ import annotations
 
 from typing import Any
 
-from racerapi.core.plugins.base import Plugin
-from racerapi.core.contracts.database import DatabaseProvider
 from racerapi.core.config.settings import get_settings
+from racerapi.core.contracts.database import DatabaseProvider
+from racerapi.core.plugins.base import Plugin
 
 from .provider import SQLAlchemyProvider
 

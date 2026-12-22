@@ -1,9 +1,9 @@
 """CLI command implementations package."""
 
-from .generate import generate_app
 from .db import db_app
-from .project import new, dev, start, shell
-from .runtime import routes, doctor, version
+from .generate import generate_app
+from .project import dev, new, shell, start
+from .runtime import doctor, routes, version
 
 __all__ = [
     "generate_app",

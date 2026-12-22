@@ -1,4 +1,5 @@
-from racerapi.core.exceptions import NotFoundError, ConflictError, ValidationError
+from racerapi.core.exceptions import ConflictError, NotFoundError, ValidationError
+
 from .repo import TestmoduleRepo
 from .schemas import TestmoduleCreate, TestmoduleUpdate
 
@@ -20,7 +21,11 @@ class TestmoduleService:
         return self.repo.list_items(offset=offset, limit=page_size)
 
     def create_testmodule(self, payload: TestmoduleCreate):
-        existing = self.repo.get_by_unique(payload.email) if hasattr(payload, 'email') else None
+        existing = (
+            self.repo.get_by_unique(payload.email)
+            if hasattr(payload, "email")
+            else None
+        )
         if existing:
             raise ConflictError("duplicate")
         return self.repo.create(**payload.model_dump())

@@ -2,6 +2,7 @@ def test_health_endpoint(client):
     response = client.get("/health")
     assert response.status_code == 200
     assert response.json()["status"] == "ok"
+    assert response.headers["x-request-id"]
 
 
 def test_users_crud_flow(client):
@@ -37,7 +38,7 @@ def test_users_duplicate_email_returns_conflict_error_payload(client):
 
     body = second.json()
     assert body["error"]["code"] == "conflict"
-    assert body["error"]["request_id"] is not None
+    assert body["error"]["request_id"] == second.headers["x-request-id"]
 
 
 def test_not_found_error_returns_safe_payload_and_request_id_header(client):
@@ -48,3 +49,21 @@ def test_not_found_error_returns_safe_payload_and_request_id_header(client):
     payload = response.json()
     assert payload["error"]["code"] == "not_found"
     assert payload["error"]["request_id"] == "req-123"
+
+
+def test_request_validation_uses_standard_error_contract(client):
+    response = client.post("/users", json={"email": "not-an-email", "full_name": ""})
+
+    assert response.status_code == 422
+    assert response.headers["x-request-id"]
+    assert response.json()["error"]["code"] == "validation_error"
+    assert response.json()["error"]["request_id"] == response.headers["x-request-id"]
+
+
+def test_request_ids_are_not_reused_between_requests(client):
+    first = client.get("/health")
+    second = client.get("/health")
+
+    assert first.headers["x-request-id"]
+    assert second.headers["x-request-id"]
+    assert first.headers["x-request-id"] != second.headers["x-request-id"]

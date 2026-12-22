@@ -1,5 +1,3 @@
-import os
-
 from racerapi.core.config import Settings
 
 
@@ -28,7 +26,6 @@ def test_settings_support_legacy_environment_variable_names():
 
 
 def test_default_settings_are_development_safe(monkeypatch):
-    # Remove fixture-provided values so this test verifies actual defaults.
     for name in (
         "APP_ENV",
         "RACERAPI_ENV",

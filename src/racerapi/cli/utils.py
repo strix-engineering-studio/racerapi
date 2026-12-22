@@ -1,5 +1,4 @@
 import inspect
-import os
 from pathlib import Path
 from typing import Any
 
@@ -54,7 +53,9 @@ def load_seed_callable(seed_path: Path) -> Any:
     spec.loader.exec_module(module)
     seed_fn = getattr(module, "seed", None)
     if not callable(seed_fn):
-        raise ImportError("seed.py must define a callable seed(session=...) or seed(client=...)")
+        raise ImportError(
+            "seed.py must define a callable seed(session=...) or seed(client=...)"
+        )
     return seed_fn
 
 

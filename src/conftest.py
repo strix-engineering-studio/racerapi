@@ -10,11 +10,10 @@ SRC = ROOT
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy import create_engine  # noqa: E402
+from sqlalchemy.orm import sessionmaker  # noqa: E402
 
-from racerapi.db.base import Base
-from racerapi.db import models_registry
+from racerapi.db.base import Base  # noqa: E402
 
 
 @pytest.fixture(scope="function")
@@ -38,9 +37,9 @@ def db_session(db_engine):
     try:
         yield session
     finally:
-        session.rollback()
         session.close()
-        transaction.rollback()
+        if transaction.is_active:
+            transaction.rollback()
         connection.close()
 
 
@@ -48,8 +47,8 @@ def db_session(db_engine):
 def client(db_session):
     from fastapi.testclient import TestClient
 
-    from racerapi.main import app
     from racerapi.core.deps import get_db as _get_db
+    from racerapi.main import app
 
     def _override_get_db():
         try:

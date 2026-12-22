@@ -16,7 +16,7 @@ if str(SRC) not in sys.path:
 os.environ.setdefault("RACERAPI_ENV", "test")
 os.environ.setdefault("RACERAPI_DATABASE_URL", "sqlite+pysqlite:///:memory:")
 
-from racerapi.db.base import Base
+from racerapi.db.base import Base  # noqa: E402
 
 
 @pytest.fixture(scope="function")
@@ -44,9 +44,9 @@ def db_session(db_engine):
     try:
         yield session
     finally:
-        session.rollback()
         session.close()
-        transaction.rollback()
+        if transaction.is_active:
+            transaction.rollback()
         connection.close()
 
 
@@ -54,6 +54,7 @@ def db_session(db_engine):
 def client(db_session):
     """Test client that overrides DB dependency to use the test session."""
     from fastapi.testclient import TestClient
+
     from racerapi.core.deps import get_db as _get_db
     from racerapi.main import app
 

@@ -26,7 +26,9 @@ class SampleService:
         logger.info("creating sample item")
         return self._repo.create_item(payload)
 
-    def update_item(self, item_id: int, payload: dict[str, Any]) -> dict[str, Any] | None:
+    def update_item(
+        self, item_id: int, payload: dict[str, Any]
+    ) -> dict[str, Any] | None:
         logger.info("updating sample item id=%s", item_id)
         return self._repo.update_item(item_id, payload)
 

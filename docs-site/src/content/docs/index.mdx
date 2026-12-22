@@ -1,0 +1,51 @@
+---
+title: RacerAPI
+description: A modular Python API framework with explicit application contracts.
+template: splash
+hero:
+  title: Build APIs with **structure**.
+  tagline: A modular Python framework on FastAPI. Keep transport, business rules, persistence and infrastructure boundaries explicit as your application grows.
+  actions:
+    - text: Get started
+      link: /racerapi/getting-started/
+      icon: right-arrow
+      variant: primary
+    - text: Explore the architecture
+      link: /racerapi/core/architecture/
+      icon: open-book
+    - text: View on GitHub
+      link: https://github.com/strix-engineering-studio/racerapi
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard, Steps } from "@astrojs/starlight/components";
+
+<CardGrid>
+  <Card title="Feature modules" icon="puzzle">
+    Organize endpoints, services, repositories and schemas around business capabilities.
+  </Card>
+  <Card title="Dependency injection" icon="box">
+    Use explicit providers and application-scoped dependencies.
+  </Card>
+  <Card title="Database boundaries" icon="database">
+    Keep persistence behind repositories and use migrations for schema changes.
+  </Card>
+  <Card title="Consistent contracts" icon="document">
+    Standardize errors, request IDs, configuration and extension points.
+  </Card>
+</CardGrid>
+
+## Start with the working path
+
+<Steps>
+1. Install RacerAPI and create an application.
+2. Define one feature module with a route, service and repository.
+3. Run the API and verify its response and error contracts.
+4. Add tests before extending the module.
+</Steps>
+
+## Framework reference
+
+<LinkCard title="Task API demo" href="/racerapi/demo/" description="Run the example application and inspect its module boundaries." />
+<LinkCard title="Public contracts" href="/racerapi/core/contracts/" description="Review supported configuration, response and extension contracts." />

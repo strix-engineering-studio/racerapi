@@ -5,6 +5,7 @@ import logging
 from typer import Typer
 
 from racerapi.core.config.settings import get_settings
+
 from .provider import MongoProvider
 
 logger = logging.getLogger(__name__)
@@ -21,7 +22,7 @@ def register_cli(cli: Typer) -> None:
             prov.startup()
             print("OK")
         except Exception as exc:
-            raise SystemExit(f"Mongo ping failed: {exc}")
+            raise SystemExit(f"Mongo ping failed: {exc}") from exc
 
     try:
         cli.add_typer(db_app, name="mongo")

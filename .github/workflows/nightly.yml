@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.11", "3.12", "3.13"]
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,6 +19,11 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - uses: snok/install-poetry@v1
         with:
-          version: "1.8.5"
+          version: "2.2.1"
       - run: poetry install --with dev
-      - run: poetry run pytest -q
+      - run: poetry run ruff check src tests examples/task-api
+      - name: Test framework and demo contracts
+        env:
+          PYTHONPATH: examples/task-api
+        run: poetry run pytest -q tests examples/task-api/tests
+      - run: poetry build

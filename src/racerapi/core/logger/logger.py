@@ -3,12 +3,14 @@ from __future__ import annotations
 import contextvars
 import json
 import logging
-from datetime import datetime, timezone
-from typing import Optional
+from datetime import UTC, datetime
+from typing import TypeAlias
 
 from racerapi.core.config.settings import get_settings
 
-_request_id_ctx: contextvars.ContextVar[Optional[str]] = contextvars.ContextVar(
+RequestIdToken: TypeAlias = contextvars.Token[str | None]
+
+_request_id_ctx: contextvars.ContextVar[str | None] = contextvars.ContextVar(
     "racerapi_request_id", default=None
 )
 _configured = False
@@ -23,7 +25,7 @@ class _RequestContextFilter(logging.Filter):
 class _StructuredFormatter(logging.Formatter):
     def format(self, record: logging.LogRecord) -> str:
         payload = {
-            "timestamp": datetime.fromtimestamp(record.created, tz=timezone.utc).isoformat(),
+            "timestamp": datetime.fromtimestamp(record.created, tz=UTC).isoformat(),
             "level": record.levelname,
             "logger": record.name,
             "message": record.getMessage(),
@@ -34,8 +36,19 @@ class _StructuredFormatter(logging.Formatter):
         return json.dumps(payload, ensure_ascii=True)
 
 
-def set_request_id(request_id: Optional[str]) -> None:
-    _request_id_ctx.set(request_id)
+def set_request_id(request_id: str | None) -> RequestIdToken:
+    """Set request-scoped logging context and return its reset token."""
+    return _request_id_ctx.set(request_id)
+
+
+def reset_request_id(token: RequestIdToken) -> None:
+    """Restore the previous request-scoped logging context."""
+    _request_id_ctx.reset(token)
+
+
+def get_request_id() -> str | None:
+    """Return the request ID bound to the current execution context."""
+    return _request_id_ctx.get()
 
 
 def configure_logging(level: str | int | None = None) -> None:
@@ -44,7 +57,6 @@ def configure_logging(level: str | int | None = None) -> None:
         return
 
     settings = get_settings()
-    # Allow callers to pass either a logging level name (str) or an int constant.
     if isinstance(level, int):
         resolved_level = level
     else:
@@ -60,7 +72,6 @@ def configure_logging(level: str | int | None = None) -> None:
     stream_handler = logging.StreamHandler()
     stream_handler.setFormatter(_StructuredFormatter())
     stream_handler.addFilter(_RequestContextFilter())
-
     root.addHandler(stream_handler)
     root.addFilter(_RequestContextFilter())
     _configured = True

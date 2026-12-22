@@ -1,4 +1,4 @@
-from sqlalchemy import select, func
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from .models import User
@@ -12,7 +12,9 @@ class UserRepo:
         return self.db.get(User, item_id)
 
     def list_items(self, offset: int, limit: int):
-        items = self.db.execute(select(User).offset(offset).limit(limit)).scalars().all()
+        items = (
+            self.db.execute(select(User).offset(offset).limit(limit)).scalars().all()
+        )
         total = self.db.execute(select(func.count()).select_from(User)).scalar_one()
         return items, total
 

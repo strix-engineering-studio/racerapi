@@ -14,6 +14,7 @@ class UserCreate(BaseModel):
     email: EmailStr
     full_name: str = Field(min_length=2, max_length=255)
 
+
 class UserRead(BaseModel):
     id: int
     email: EmailStr

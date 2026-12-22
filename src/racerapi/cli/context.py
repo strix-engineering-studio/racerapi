@@ -1,20 +1,20 @@
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 
 
-class Env(str, Enum):
+class Env(StrEnum):
     dev = "dev"
     test = "test"
     prod = "prod"
 
 
-class Driver(str, Enum):
+class Driver(StrEnum):
     sql = "sql"
     mongo = "mongo"
     auto = "auto"
 
 
-class ProjectDB(str, Enum):
+class ProjectDB(StrEnum):
     sql = "sql"
     mongo = "mongo"
     none = "none"

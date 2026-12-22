@@ -2,6 +2,7 @@ from fastapi import Depends
 from sqlalchemy.orm import Session
 
 from racerapi.core.deps import get_db
+
 from .repo import UserRepo
 from .service import UserService
 

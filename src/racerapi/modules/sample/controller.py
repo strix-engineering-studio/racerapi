@@ -37,7 +37,9 @@ def create_router(service: SampleService) -> APIRouter:
     def get_item(item_id: int) -> dict[str, Any]:
         item = service.get_item(item_id)
         if item is None:
-            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Item not found")
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND, detail="Item not found"
+            )
         return item
 
     @router.post("", response_model=SampleResponse, status_code=status.HTTP_201_CREATED)
@@ -48,13 +50,17 @@ def create_router(service: SampleService) -> APIRouter:
     def update_item(item_id: int, payload: SampleUpdateRequest) -> dict[str, Any]:
         updated = service.update_item(item_id, payload.model_dump(exclude_none=True))
         if updated is None:
-            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Item not found")
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND, detail="Item not found"
+            )
         return updated
 
     @router.delete("/{item_id}", status_code=status.HTTP_204_NO_CONTENT)
     def delete_item(item_id: int) -> None:
         deleted = service.delete_item(item_id)
         if not deleted:
-            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Item not found")
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND, detail="Item not found"
+            )
 
     return router

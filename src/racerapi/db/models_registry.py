@@ -6,12 +6,13 @@ best-effort import of `*.models` modules under both the framework's
 `racerapi.modules` package and any project package found under the
 current working directory `src/`.
 """
+
 from __future__ import annotations
 
 import importlib
 import pkgutil
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Iterable
 
 from racerapi.core.logger import get_logger
 from racerapi.db.base import Base
@@ -24,7 +25,7 @@ def _iter_framework_modules() -> Iterable[str]:
         import racerapi.modules as modules_pkg
     except Exception:
         return []
-    for finder, name, ispkg in pkgutil.iter_modules(modules_pkg.__path__):
+    for _finder, name, ispkg in pkgutil.iter_modules(modules_pkg.__path__):
         if not ispkg or name.startswith("_"):
             continue
         yield f"racerapi.modules.{name}.models"
@@ -45,7 +46,7 @@ def _iter_project_modules() -> Iterable[str]:
                 pkg_modules = importlib.import_module(f"{pkg.name}.modules")
             except Exception:
                 continue
-            for finder, name, ispkg in pkgutil.iter_modules(pkg_modules.__path__):
+            for _finder, name, ispkg in pkgutil.iter_modules(pkg_modules.__path__):
                 if not ispkg or name.startswith("_"):
                     continue
                 yield f"{pkg.name}.modules.{name}.models"
