@@ -4,7 +4,17 @@ import importlib
 import pkgutil
 from pathlib import Path
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
+
+from racerapi.core.exceptions import (
+    ConflictError,
+    DomainError,
+    NotFoundError,
+    ValidationError,
+)
+from racerapi.core.logger import set_request_id
+
 
 from racerapi import __version__
 from racerapi.core.config.settings import get_settings
@@ -34,6 +44,52 @@ def create_app(
     plugins = load_plugins(settings, container=container)
     app = FastAPI(title=title, version=version)
     app.state.container = container
+
+    @app.middleware("http")
+    async def request_id_middleware(request: Request, call_next):
+        request_id = request.headers.get("x-request-id") or request.headers.get("x-correlation-id")
+        set_request_id(request_id)
+        response = await call_next(request)
+        if request_id:
+            response.headers["x-request-id"] = request_id
+        return response
+
+    @app.exception_handler(NotFoundError)
+    async def not_found_handler(request: Request, exc: NotFoundError):
+        request_id = request.headers.get("x-request-id") or request.headers.get("x-correlation-id")
+        return JSONResponse(
+            status_code=404,
+            content={"error": {"code": "not_found", "message": str(exc), "request_id": request_id}},
+            headers={"x-request-id": request_id} if request_id else None,
+        )
+
+    @app.exception_handler(ConflictError)
+    async def conflict_handler(request: Request, exc: ConflictError):
+        request_id = request.headers.get("x-request-id") or request.headers.get("x-correlation-id")
+        return JSONResponse(
+            status_code=409,
+            content={"error": {"code": "conflict", "message": str(exc), "request_id": request_id}},
+            headers={"x-request-id": request_id} if request_id else None,
+        )
+
+    @app.exception_handler(ValidationError)
+    async def validation_handler(request: Request, exc: ValidationError):
+        request_id = request.headers.get("x-request-id") or request.headers.get("x-correlation-id")
+        return JSONResponse(
+            status_code=422,
+            content={"error": {"code": "validation_error", "message": str(exc), "request_id": request_id}},
+            headers={"x-request-id": request_id} if request_id else None,
+        )
+
+    @app.exception_handler(DomainError)
+    async def domain_error_handler(request: Request, exc: DomainError):
+        request_id = request.headers.get("x-request-id") or request.headers.get("x-correlation-id")
+        return JSONResponse(
+            status_code=400,
+            content={"error": {"code": "domain_error", "message": str(exc), "request_id": request_id}},
+            headers={"x-request-id": request_id} if request_id else None,
+        )
+
     register_app_plugins(app, plugins)
 
     if discover_builtin_modules:
